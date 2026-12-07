@@ -17,39 +17,35 @@ jobs:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/cloudwatch-billing-alert-to-new-sns-consolidated-acct/'
+      terraform_directory: './examples/cloudwatch-billing-alert-to-new-sns-consolidated-acct/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit  
   tf-checks-cloudwatch-billing-alert-to-new-sns-with-acct-id-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/cloudwatch-billing-alert-to-new-sns-with-acct-id/'
+      terraform_directory: './examples/cloudwatch-billing-alert-to-new-sns-with-acct-id/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }} 
+    secrets: inherit
   tf-checks-cloudwatch-billing-alert-to-pre-existing-sns-consolidated-acct-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/cloudwatch-billing-alert-to-pre-existing-sns-consolidated-acct/'
+      terraform_directory: './examples/cloudwatch-billing-alert-to-pre-existing-sns-consolidated-acct/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets: 
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }} 
+    secrets: inherit
   tf-checks-cloudwatch-billing-alert-to-pre-existing-sns-with-acct-id-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/cloudwatch-billing-alert-to-pre-existing-sns-with-acct-id/'
+      terraform_directory: './examples/cloudwatch-billing-alert-to-pre-existing-sns-with-acct-id/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets: 
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}     
+    secrets: inherit  
